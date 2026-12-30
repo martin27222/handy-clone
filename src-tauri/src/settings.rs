@@ -1460,9 +1460,11 @@ fn self_update_possible() -> bool {
     linux_self_update_possible(kind, has_tool)
 }
 
+// handy-clone: the official updater would replace this self-built app with the
+// upstream binary, so self-update is always off.
 #[cfg(not(target_os = "linux"))]
 fn self_update_possible() -> bool {
-    true
+    false
 }
 
 /// Update checks are forced off (without touching the persisted setting) when
